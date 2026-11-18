@@ -23,6 +23,116 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: 'what-does-an-internal-medicine-doctor-treat-a-guide-for-adults',
+    title: 'What Does An Internal Medicine Doctor Treat? A Guide For Adults',
+    category: 'Preventive Care',
+    date: '2026-11-18',
+    readMinutes: 6,
+    img: '/images/blog-what-does-an-internal-medicine-doctor-treat-a-guide-for-adults.webp',
+    excerpt: 'Many adults feel lost when health issues pile up. They may face high blood pressure, ongoing fatigue, or sudden chest pain. They want clear answers and steady care from one doctor who knows adult medicine well.',
+    intro: [
+      'Many adults feel lost when health issues pile up. They may face high blood pressure, ongoing fatigue, or sudden chest pain. They want clear answers and steady care from one doctor who knows adult medicine well.',
+      '[Internal medicine doctors](/), called internists, treat adults and manage both chronic and sudden illnesses. They handle diabetes, heart disease, lung problems, and kidney and gut conditions. Here you will know what internists treat, what happens in a visit, and when to see a specialist.',
+    ],
+    sections: [
+      {
+        heading: 'What Conditions Do Internal Medicine Doctors Treat?',
+        paragraphs: [
+          'Internal medicine doctors see adults for all kinds of health problems. They help with everything from everyday issues to more complicated cases that need extra attention.',
+        ],
+      },
+      {
+        heading: 'Chronic Diseases: Diabetes, Hypertension, and Heart Disease',
+        paragraphs: [
+          'Doctors treat diabetes with blood sugar checks, medication, and lifestyle coaching. An internist sets treatment plans and watches for complications like kidney or nerve damage. They manage hypertension with blood pressure checks, medicines, and diet advice. Primary care providers link patients to cardiologists when tests show trouble.',
+          'Heart disease gets early attention through cholesterol tests, EKGs, and stress tests. Adult care teams teach patients how to lower risk with smoking cessation and exercise. Preventive medicine fits into regular visits and helps avoid hospital stays. Geriatric care gets special focus for older adults with multiple chronic illnesses.',
+        ],
+      },
+      {
+        heading: 'Respiratory Illnesses: Asthma, COPD, and Infections',
+        paragraphs: [
+          'Respiratory illnesses can greatly affect a person\'s quality of life. Asthma, COPD, and infections like pneumonia fall under the care of internal medicine doctors. They diagnose these conditions through tests and patient history.',
+          'Asthma causes wheezing and shortness of breath. Patients may struggle during exercise or with strong odors. COPD leads to constant breathing difficulties over time, often due to smoking or exposure to pollutants. Infections can stem from bacteria or viruses, making early treatment crucial.',
+          'Internal medicine doctors provide customized treatment plans for these respiratory issues. Patients may need medications such as inhalers for asthma or bronchodilators for COPD relief.',
+          'Regular check-ups help monitor lung function and overall health status too. Preventive measures remain important; vaccinations can shield against serious infections like flu and pneumonia that impair breathing capabilities significantly.',
+          'This approach ensures patients manage their respiratory health effectively while progressing into discussions about preventive care and wellness services next.',
+        ],
+      },
+      {
+        heading: 'Digestive and Kidney Disorders',
+        paragraphs: [
+          'Internal medicine doctors treat various digestive disorders. They help patients with conditions like irritable bowel syndrome, [acid reflux](/conditions), and celiac disease. These issues can cause uncomfortable symptoms such as bloating or pain. Internists often recommend dietary changes and medications to manage these problems.',
+          'Kidney disorders are another focus for internists. Conditions such as chronic kidney disease and kidney stones fall under their care. They perform tests to monitor kidney function and create treatment plans that may include lifestyle modifications or medications.',
+          'Their expertise ensures proper patient management while addressing both digestive health and kidney concerns effectively.',
+        ],
+      },
+      {
+        heading: 'Preventive Care and Wellness Services',
+        paragraphs: [
+          'Preventive care keeps people healthy and helps catch problems early. Regular check-ups and vaccinations play a big role in maintaining good health as we age.',
+        ],
+      },
+      {
+        heading: 'Annual Physicals and Health Screenings',
+        paragraphs: [
+          'Annual physicals and health screenings play a crucial role in adult care. They help detect issues early and keep individuals on track for a healthier life.',
+          'Annual physical exams evaluate overall health. During these visits, doctors check vital signs such as blood pressure, heart rate, and temperature. They also examine weight and height to monitor growth or changes.',
+          'Health screenings target specific conditions. For instance, cholesterol checks are essential for heart health. Doctors recommend these tests based on age and risk factors.',
+          'Blood tests provide detailed insight into body chemistry. These tests can reveal diabetes, thyroid issues, or liver function problems. Early detection often leads to better treatment options.',
+          'Screenings for cancer are critical as well. Mammograms and colonoscopies help catch cancers early when they’re easier to treat. Internal medicine doctors guide patients through the appropriate screening schedule.',
+          'Vaccinations protect against preventable diseases. Adults need updated shots for flu, tetanus, and more. Keeping vaccinations current helps maintain immunity over time.',
+          'Lifestyle management is another focus during annual exams. Doctors discuss diet, exercise habits, and mental health with patients. This proactive approach encourages healthier living choices.',
+          'Comprehensive evaluations assess chronic conditions like diabetes or hypertension yearly too. This ongoing monitoring allows for adjusted treatment plans as needed.',
+          'Specialist referrals may arise from the findings of these exams or screenings; if any alarming results appear, internists know who to send their patients to next; they coordinate care with other professionals effectively.',
+        ],
+      },
+      {
+        heading: 'Vaccinations and Lifestyle Management',
+        paragraphs: [
+          'Vaccinations and lifestyle management play a vital role in maintaining health. Internal medicine doctors focus on these areas to help adults stay well and prevent illness.',
+          'Vaccinations protect against serious diseases. They keep individuals safe from infections like flu, pneumonia, and hepatitis. Staying up to date with vaccines is crucial for long-term health.',
+          'Lifestyle management includes healthy eating habits. Internists recommend diets rich in fruits, vegetables, and whole grains. These foods provide necessary nutrients and can prevent chronic diseases.',
+          'Regular exercise is another key component of lifestyle management. Engaging in physical activity lowers the risk of heart disease and diabetes. Doctors encourage at least 150 minutes of moderate-intensity exercise each week.',
+          'Monitoring weight supports overall wellness too. Maintaining a healthy weight reduces strain on the body and decreases risks for several health issues.',
+          'Stress management techniques benefit mental health significantly. Practicing mindfulness or yoga can lower stress levels, improving overall well-being.',
+          'Smoking cessation programs are commonly suggested for smokers looking to quit. These programs offer guidance and support to help patients break free from tobacco addiction.',
+          'Alcohol moderation is another focus area in lifestyle management discussions. Limiting alcohol intake can reduce the risk of liver disease and improve overall health outcomes.',
+          'Regular follow-ups with a healthcare provider strengthen preventive care efforts. Continuous monitoring allows doctors to adjust treatment plans as needed, focusing on individual patient needs.',
+        ],
+      },
+      {
+        heading: 'Acute Illness and Complex Medical Condition Management',
+        paragraphs: [
+          'Internal medicine doctors excel at managing acute illnesses and intricate medical conditions. These specialists deal with everything from sudden infections to chronic ailments that suddenly worsen.',
+          'For example, if a patient develops pneumonia, the internist quickly evaluates symptoms and orders tests like chest X-rays or blood work. After diagnosing the condition, they create effective treatment plans customized to each patient\'s needs. Patients often feel relieved knowing their doctor can handle various health issues with expertise.',
+          'A strong focus on comprehensive care helps patients navigate through challenging times. Doctors offer guidance on lifestyle changes, medications, and necessary follow-ups. They monitor progress closely and adjust treatment plans as needed.',
+          'Internists also help coordinate referrals to other specialists if more advanced care is required. This teamwork ensures that each patient receives thorough support for both acute illness and ongoing health management. [Contact your doctor](/contact) to discuss your health concerns and plan care that fits your needs.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What conditions does an internal medicine doctor treat?',
+        a: 'An internal medicine doctor treats a wide range of conditions. They handle chronic diseases like diabetes and hypertension, infections, and digestive issues. They also manage heart problems and respiratory disorders.',
+      },
+      {
+        q: 'How can I tell if I need to see an internal medicine doctor?',
+        a: 'If you have ongoing health concerns or complex medical needs, it’s wise to consult an internal medicine doctor. They specialize in adult care and can help with multiple health issues at once.',
+      },
+      {
+        q: 'Do internal medicine doctors perform physical exams?',
+        a: 'Yes, they do! Internal medicine doctors conduct regular check-ups as part of their practice. These exams help catch potential health problems early on.',
+      },
+      {
+        q: 'Can an internal medicine doctor refer me to a specialist?',
+        a: 'Absolutely! If your condition requires specialized care, your internist will refer you to the right expert. This teamwork helps ensure you receive comprehensive treatment tailored just for you.',
+      },
+    ],
+    relatedServiceSlug: 'physicals-vaccinations',
+    disclaimer:
+      'This article is for general education and isn’t a substitute for personalized medical advice. Talk with your provider about your specific situation.',
+  },
+  {
     slug: 'persistent-skin-rashes-common-causes-and-when-to-see-a-doctor',
     title: 'Persistent Skin Rashes: Common Causes And When To See A Doctor',
     category: 'Skin Health',

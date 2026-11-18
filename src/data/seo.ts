@@ -306,6 +306,11 @@ const LOCATION_META: Record<string, { title: string; description: string }> = {
 }
 
 const POST_META: Record<string, { title: string; description: string }> = {
+  'what-does-an-internal-medicine-doctor-treat-a-guide-for-adults': {
+    title: 'What Does an Internal Medicine Doctor Treat in Adults?',
+    description:
+      'Learn what internal medicine doctors treat in adults, from diabetes and heart disease to lung and gut issues, plus checkups and when to see a specialist.',
+  },
   'persistent-skin-rashes-common-causes-and-when-to-see-a-doctor': {
     title: 'Persistent Skin Rashes: Causes and When to See a Doctor',
     description:
