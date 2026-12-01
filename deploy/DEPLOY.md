@@ -1,14 +1,19 @@
 # Deploying
 
 The site is static files in **S3**, served by **CloudFront**, in AWS account
-`310971188857`, region `us-east-1`:
+`851620242036` (the main Todays Dental account, like the clinic websites), region `us-east-1`.
+The resources are the CloudFormation stack `RockawayInternalMedicineWebsiteS1`
+(`infra/aws/website-stack.yaml`) and the deploy role stack `RockawayInternalMedicineDeployRole`
+(`infra/aws/deploy-role.yaml`). Until December 2026 the site was in the Rockaway account `310971188857`.
+
+The resources:
 
 | What | ID |
 | ---- | -- |
-| S3 bucket | `rockawayinternalmedicine-site-310971188857`. Private, read only by CloudFront through Origin Access Control (OAC) |
-| CloudFront distribution | `E2EN9X1JYKGDD9` (`d1dooth725uas3.cloudfront.net`), serving `rockawayinternalmedicine.com` and `www.rockawayinternalmedicine.com` |
+| S3 bucket | `rockawayinternalmedicine-site-851620242036`. Private, read only by CloudFront through Origin Access Control (OAC) |
+| CloudFront distribution | `ENEJKS9J9R6CY` (`d2boh2j3tkwr7s.cloudfront.net`), serving `rockawayinternalmedicine.com` and `www.rockawayinternalmedicine.com` |
 | CloudFront Function | `rockaway-url-rules` (viewer request). Its code is `infra/cloudfront/url-rules.js` |
-| GitHub deploy role | `arn:aws:iam::310971188857:role/rockaway-github-deploy`. Assumed through GitHub OIDC, and trusted only for `refs/heads/main` of `github.com/TodaysDentalTechnologies/RockawayInternalMedicine` |
+| GitHub deploy role | `arn:aws:iam::851620242036:role/rockaway-github-deploy`. Assumed through GitHub OIDC, and trusted only for `refs/heads/main` of `github.com/TodaysDentalTechnologies/RockawayInternalMedicine` |
 
 ## 1. Deploy
 
@@ -54,7 +59,7 @@ keep them from touching each other's files. Then the workflow invalidates `/*`.
 ### Deploying by hand
 
 Use this only if GitHub Actions is down. The deploy role can only be assumed
-from GitHub Actions, so you use your own access to account `310971188857`.
+from GitHub Actions, so you use your own access to account `851620242036`.
 
 **1. Build locally** from a clean, up-to-date `main`:
 
@@ -67,18 +72,16 @@ tar -czf rockaway-dist.tar.gz -C dist .
 
 **2. Open AWS CloudShell in the site's account.** No local AWS CLI is needed.
 
-1. Sign in to the AWS console as your IAM user in the Todays Dental account
-   (`851620242036`).
-2. Switch role: account `310971188857`, role `OrganizationAccountAccessRole`.
-3. Select region **US East (N. Virginia) `us-east-1`** and open CloudShell.
-4. **Actions → Upload file**, and choose `rockaway-dist.tar.gz`. It lands in
+1. Sign in to the AWS console in the Todays Dental account (`851620242036`).
+2. Select region **US East (N. Virginia) `us-east-1`** and open CloudShell.
+3. **Actions → Upload file**, and choose `rockaway-dist.tar.gz`. It lands in
    the CloudShell home folder.
 
 **3. Unpack and upload** in CloudShell:
 
 ```bash
 rm -rf dist && mkdir dist && tar -xzf rockaway-dist.tar.gz -C dist
-BUCKET=rockawayinternalmedicine-site-310971188857
+BUCKET=rockawayinternalmedicine-site-851620242036
 
 aws s3 sync dist/_astro "s3://$BUCKET/_astro" \
   --cache-control "public,max-age=31536000,immutable"
@@ -88,14 +91,14 @@ aws s3 sync dist "s3://$BUCKET" --delete \
 aws s3 sync dist "s3://$BUCKET" --delete \
   --exclude "*" --include "*.html" \
   --cache-control "no-cache" --content-type "text/html; charset=utf-8"
-aws cloudfront create-invalidation --distribution-id E2EN9X1JYKGDD9 --paths "/*"
+aws cloudfront create-invalidation --distribution-id ENEJKS9J9R6CY --paths "/*"
 ```
 
 These are the same commands the workflow runs. If you change one, change the
 other.
 
 **Alternative, with a local AWS CLI:** if you have the AWS CLI set up with a
-profile for account `310971188857`, skip the tarball and CloudShell. After
+profile for account `851620242036`, skip the tarball and CloudShell. After
 step 1, run the commands from step 3 in the repo root, but **skip the first
 line** (`rm -rf dist && … tar -xzf …`): there's no tarball to unpack, and it
 would delete your build. Set these first:

@@ -15,12 +15,12 @@
 
 ## Hosting
 
-S3 + CloudFront in AWS account `310971188857`, region `us-east-1` (details in `deploy/DEPLOY.md`):
+S3 + CloudFront in the main AWS account `851620242036`, region `us-east-1` (moved from the Rockaway account `310971188857` in December 2026) (details in `deploy/DEPLOY.md`):
 
-- S3 bucket `rockawayinternalmedicine-site-310971188857`: private, read by CloudFront through OAC.
-- CloudFront distribution `E2EN9X1JYKGDD9` (`d1dooth725uas3.cloudfront.net`), serving `rockawayinternalmedicine.com` and `www`.
+- S3 bucket `rockawayinternalmedicine-site-851620242036`: private, read by CloudFront through OAC.
+- CloudFront distribution `ENEJKS9J9R6CY` (`d2boh2j3tkwr7s.cloudfront.net`), serving `rockawayinternalmedicine.com` and `www`.
 - CloudFront Function `rockaway-url-rules` (code in `infra/cloudfront/url-rules.js`): www → bare domain 301, trailing slash → 301, `/x` → `x.html`, `/` → `index.html`.
-- GitHub deploy role `arn:aws:iam::310971188857:role/rockaway-github-deploy` (OIDC, trusted only for `refs/heads/main`), used by `.github/workflows/deploy.yml` on every push to `main`.
+- GitHub deploy role `arn:aws:iam::851620242036:role/rockaway-github-deploy` (OIDC, trusted only for `refs/heads/main`), used by `.github/workflows/deploy.yml` on every push to `main`.
 
 ## Decisions from Step 0
 

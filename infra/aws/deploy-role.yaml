@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  GitHub Actions deploy role for the rockawayinternalmedicine.com website in the main account.
+  Same as the role it replaces in the Rockaway account 310971188857: only the main branch of
+  TodaysDentalTechnologies/RockawayInternalMedicine can assume it (GitHub OIDC, no stored keys),
+  and it can only upload to the site bucket and clear the site's CloudFront cache.
+
+Parameters:
+  BucketName:
+    Type: String
+    Default: rockawayinternalmedicine-site-851620242036
+  DistributionId:
+    Type: String
+    Description: The new site's CloudFront distribution id (output DistributionId of stack RockawayInternalMedicineWebsiteS1).
+  GitHubOidcProviderArn:
+    Type: String
+    Default: arn:aws:iam::851620242036:oidc-provider/token.actions.githubusercontent.com
+
+Resources:
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: rockaway-github-deploy
+      Description: GitHub Actions deploy for rockawayinternalmedicine.com (main branch only)
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Ref GitHubOidcProviderArn
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: repo:TodaysDentalTechnologies/RockawayInternalMedicine:ref:refs/heads/main
+      Policies:
+        - PolicyName: deploy-site
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub 'arn:aws:s3:::${BucketName}'
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+                Resource: !Sub 'arn:aws:s3:::${BucketName}/*'
+              - Effect: Allow
+                Action: cloudfront:CreateInvalidation
+                Resource: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${DistributionId}'
+      Tags:
+        - Key: site
+          Value: rockawayinternalmedicine.com
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt DeployRole.Arn

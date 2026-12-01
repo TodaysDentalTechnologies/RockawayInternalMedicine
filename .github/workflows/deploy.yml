@@ -17,8 +17,8 @@ concurrency:
 
 env:
   AWS_REGION: us-east-1
-  BUCKET: rockawayinternalmedicine-site-310971188857
-  DISTRIBUTION_ID: E2EN9X1JYKGDD9
+  BUCKET: rockawayinternalmedicine-site-851620242036
+  DISTRIBUTION_ID: ENEJKS9J9R6CY
 
 jobs:
   deploy:
@@ -37,7 +37,7 @@ jobs:
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::310971188857:role/rockaway-github-deploy
+          role-to-assume: arn:aws:iam::851620242036:role/rockaway-github-deploy
           aws-region: ${{ env.AWS_REGION }}
 
       # Hashed assets first, so new pages never point at files that aren't uploaded yet.
