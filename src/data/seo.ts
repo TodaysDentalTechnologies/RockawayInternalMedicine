@@ -306,6 +306,21 @@ const LOCATION_META: Record<string, { title: string; description: string }> = {
 }
 
 const POST_META: Record<string, { title: string; description: string }> = {
+  'your-first-pain-management-appointment-what-to-bring-and-what-to-expect': {
+    title: 'First Pain Management Visit: What to Bring & Expect',
+    description:
+      'What to bring to your first pain management appointment, from ID and insurance card to medication lists and records, plus what happens during the visit.',
+  },
+  'taking-multiple-medications-why-a-medication-review-matters': {
+    title: 'Multiple Medications? Why a Medication Review Matters',
+    description:
+      'Why a medication review matters when you take several medicines: it helps avoid drug interactions, improves adherence, and shows when to schedule one.',
+  },
+  'numbness-and-tingling-in-your-hands-or-feet-causes-and-medical-evaluation': {
+    title: 'Hand or Foot Numbness and Tingling: Causes and Tests',
+    description:
+      'Common causes of numbness and tingling in the hands or feet, like neuropathy, diabetes and autoimmune conditions, how doctors evaluate it, and treatment.',
+  },
   'what-does-an-internal-medicine-doctor-treat-a-guide-for-adults': {
     title: 'What Does an Internal Medicine Doctor Treat in Adults?',
     description:
