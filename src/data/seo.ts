@@ -306,6 +306,11 @@ const LOCATION_META: Record<string, { title: string; description: string }> = {
 }
 
 const POST_META: Record<string, { title: string; description: string }> = {
+  'what-to-expect-during-an-annual-physical-exam-and-how-to-prepare': {
+    title: 'Annual Physical Exam: What to Expect and How to Prepare',
+    description:
+      'What happens at an annual physical exam, from medical history and vital signs to lab tests and vaccines, plus how to prepare and what to ask about results.',
+  },
   'your-first-pain-management-appointment-what-to-bring-and-what-to-expect': {
     title: 'First Pain Management Visit: What to Bring & Expect',
     description:
