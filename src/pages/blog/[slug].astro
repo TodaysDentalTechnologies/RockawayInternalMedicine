@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro'
 import PageRoot from '../../components/PageRoot.tsx'
 import { routeMeta } from '../../data/seo'
 import { posts } from '../../data/blog'
+import { blogImageSizes } from '../../utils/blogImageSizes'
 
 export function getStaticPaths() {
   return posts.map((p) => ({ params: { slug: p.slug } }))
@@ -10,8 +11,9 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params
 const route = routeMeta(`/blog/${slug}`)!
+const imageSizes = await blogImageSizes([posts.find((p) => p.slug === slug)?.img])
 ---
 
 <Layout {...route}>
-  <PageRoot page="post" slug={slug} client:only="react" />
+  <PageRoot page="post" imageSizes={imageSizes} slug={slug} client:only="react" />
 </Layout>

@@ -1,23 +1,20 @@
 import { posts } from '../../data/blog'
-import { ArrowRight } from '../icons'
+import BlogList, { type ImageSizes } from '../blog/BlogList'
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-export const formatDate = (iso: string) => {
-  const [y, m, d] = iso.split('-').map(Number)
-  return `${MONTHS[m - 1]} ${d}, ${y}`
-}
+const list = posts.map((p) => ({
+  href: `/blog/${p.slug}`,
+  title: p.title,
+  excerpt: p.excerpt,
+  category: p.category,
+  isoDate: p.date,
+  minutes: p.readMinutes,
+  image: p.img,
+}))
 
-/** "Sep 2026" — the short month + year shown on each card, like the dentistinconcord blog grid. */
-const shortDate = (iso: string) => {
-  const [y, m] = iso.split('-').map(Number)
-  return `${MONTHS[m - 1].slice(0, 3)} ${y}`
-}
-
-export default function BlogPage() {
+export default function BlogPage({ imageSizes }: { imageSizes?: ImageSizes }) {
   return (
-    <section style={{ background: 'var(--bg2)', padding: 'clamp(104px,15vh,152px) 0 clamp(64px,9vw,112px)' }}>
-      {/* Wider than the site's usual 1140px so the three-column grid fills large screens, like the dentistinconcord blog. */}
-      <div style={{ maxWidth: 1400, margin: '0 auto', padding: '0 clamp(18px,4vw,48px)' }}>
+    <section style={{ background: 'var(--bg2)', paddingTop: 'clamp(104px,15vh,152px)' }}>
+      <div style={{ padding: '0 clamp(18px,4vw,48px)' }}>
         {/* Hero intro */}
         <div className="reveal" style={{ textAlign: 'center', maxWidth: 720, margin: '0 auto' }}>
           <span
@@ -52,35 +49,10 @@ export default function BlogPage() {
             Plain-language guides on the conditions we treat and the choices that keep you healthy — written by our care team.
           </p>
         </div>
+      </div>
 
-        {/* Card grid — three across on desktop, two on tablet, one on phones. Each card opens the article. */}
-        <div className="rim-blog-grid">
-          {posts.map((p, i) => (
-            <a key={p.slug} href={`/blog/${p.slug}`} className="rim-blog-card reveal" aria-label={p.title}>
-              <div className="rim-blog-card-media">
-                <img
-                  src={p.img}
-                  alt={p.title}
-                  /* The first row is above the fold; the rest can defer. */
-                  loading={i < 3 ? 'eager' : 'lazy'}
-                  onError={(e) => (e.currentTarget.style.display = 'none')}
-                />
-                <span className="rim-blog-card-tag">{p.category}</span>
-              </div>
-
-              <div className="rim-blog-card-body">
-                <span className="rim-blog-card-meta">
-                  {shortDate(p.date)} · {p.readMinutes} min read
-                </span>
-                <h2 className="rim-blog-card-title">{p.title}</h2>
-                <p className="rim-blog-card-excerpt">{p.excerpt}</p>
-                <span className="rim-blog-card-read">
-                  Read article <ArrowRight size={15} />
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
+      <div className="bl-section">
+        <BlogList posts={list} sizes={imageSizes} />
       </div>
     </section>
   )

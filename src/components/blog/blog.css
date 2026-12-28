@@ -1,0 +1,480 @@
+/* Blog list and article layout. Colours and fonts are this site's own, set here. */
+.bl-root {
+  --bl-accent: var(--olive);
+  --bl-btn: var(--olive-deep);
+  --bl-btn-hover: var(--olive);
+  --bl-card: var(--card);
+  --bl-card-weight: 400;
+  --bl-h1-size: clamp(32px, 5vw, 54px);
+  --bl-head: var(--ink);
+  --bl-heading: 'Fraunces', serif;
+  --bl-ink: var(--ink);
+  --bl-ink2: var(--ink-soft);
+  --bl-label: 'DM Mono', monospace;
+  --bl-lead-size: clamp(30px, 3.6vw, 50px);
+  --bl-line: var(--line);
+  --bl-link: var(--olive-deep);
+  --bl-link-line: underline;
+  --bl-on-btn: var(--on-olive);
+  --bl-soft: var(--bg);
+  --bl-text: var(--ink-soft);
+  --bl-top: clamp(104px, 15vh, 140px);
+  --bl-weight: 400;
+}
+.bl-root,
+.bl-root *,
+.bl-root *::before,
+.bl-root *::after {
+  box-sizing: border-box;
+}
+.bl-section {
+  max-width: 1500px;
+  margin-inline: auto;
+  padding: clamp(40px, 6vh, 64px) clamp(20px, 5vw, 80px) clamp(64px, 10vh, 112px);
+}
+
+/* ---- Shared small parts ---- */
+.bl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--bl-label);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bl-ink2);
+}
+.bl-card .bl-meta {
+  gap: 2px 6px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.bl-pill {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: var(--bl-soft);
+  color: var(--bl-ink);
+  font-family: var(--bl-label);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.bl-label {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--bl-label);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bl-accent);
+}
+/* Stands in for the picture on posts that have none. */
+.bl-root .bl-noimg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--bl-btn);
+  color: var(--bl-on-btn);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---- Category buttons ---- */
+.bl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto clamp(32px, 5vh, 48px);
+}
+.bl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--bl-line);
+  border-radius: 100px;
+  background: var(--bl-card);
+  color: var(--bl-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+}
+.bl-chip:hover {
+  border-color: var(--bl-accent);
+  color: var(--bl-accent);
+}
+.bl-chip[aria-pressed='true'] {
+  background: var(--bl-btn);
+  border-color: var(--bl-btn);
+  color: var(--bl-on-btn);
+}
+.bl-chip:focus-visible,
+.bl-root a:focus-visible,
+.bl-faq summary:focus-visible {
+  outline: 2px solid var(--bl-accent);
+  outline-offset: 3px;
+}
+.bl-chip__n {
+  font-family: var(--bl-label);
+  font-size: 11px;
+  opacity: 0.7;
+}
+@media (max-width: 640px) {
+  /* One scrolling row on phones instead of a tall stack of buttons. */
+  .bl-chips {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-inline: calc(-1 * clamp(20px, 5vw, 80px));
+    padding: 4px clamp(20px, 5vw, 80px);
+    scrollbar-width: none;
+  }
+  .bl-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .bl-chip {
+    flex: none;
+  }
+}
+
+/* ---- List ---- */
+/* The card sizes below are worked out from this box's width (cqw), not the window's. */
+.bl-list {
+  max-width: 1240px;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+/* Every picture is shown whole: --r is its own width / height. */
+.bl-feature__img,
+.bl-card__img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: var(--r, 4 / 3);
+  object-fit: cover;
+  background: var(--bl-soft);
+}
+
+.bl-feature,
+.bl-feature:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.bl-feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding-bottom: clamp(28px, 4vw, 48px);
+  margin-bottom: clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--bl-line);
+}
+.bl-feature__img {
+  border-radius: 22px;
+  box-shadow: 0 24px 50px -32px rgba(0, 0, 0, 0.35);
+}
+.bl-feature__text {
+  display: block;
+}
+.bl-root .bl-feature__title {
+  margin: 12px 0;
+  font-family: var(--bl-heading);
+  font-weight: var(--bl-weight);
+  font-size: var(--bl-lead-size);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--bl-ink);
+}
+.bl-feature__excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--bl-text);
+}
+.bl-feature .bl-meta {
+  margin: 14px 0 18px;
+}
+.bl-feature__btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 100px;
+  background: var(--bl-btn);
+  color: var(--bl-on-btn);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.25s;
+}
+.bl-feature:hover .bl-feature__btn {
+  background: var(--bl-btn-hover);
+}
+@media (max-width: 760px) {
+  .bl-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Even rows: a card's width follows its picture's shape, so all pictures in a
+   row are the same height and each row fills the full width. --b is the picture
+   height before the row is stretched to fit. The empty ::after soaks up the
+   spare room in the last row, so its cards keep their size. */
+.bl-grid {
+  --b: 16cqw;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 2.4vw, 32px);
+}
+.bl-grid::after {
+  content: '';
+  flex: 999 1 0;
+}
+.bl-card,
+.bl-card:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.bl-card {
+  flex: var(--r, 1.3333) 1 calc(var(--r, 1.3333) * var(--b));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bl-line);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bl-card);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.bl-card:hover {
+  border-color: var(--bl-accent);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -32px rgba(0, 0, 0, 0.28);
+}
+@container (max-width: 1000px) {
+  .bl-grid {
+    --b: 24cqw;
+  }
+}
+@container (max-width: 700px) {
+  .bl-grid {
+    --b: 22cqw;
+  }
+}
+@container (max-width: 460px) {
+  .bl-card {
+    flex: 1 1 100%;
+  }
+  .bl-grid::after {
+    display: none;
+  }
+}
+.bl-card__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 22px;
+}
+/* The card's only text, so it is never cut short. */
+.bl-root .bl-card__title {
+  margin: 10px 0 0;
+  font-family: var(--bl-heading);
+  font-weight: var(--bl-card-weight);
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--bl-ink);
+}
+.bl-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--bl-ink);
+}
+.bl-card:hover .bl-card__link {
+  color: var(--bl-accent);
+}
+
+/* ---- Article ---- */
+.bl-article {
+  padding: var(--bl-top) clamp(20px, 5vw, 80px) clamp(40px, 6vh, 64px);
+}
+.bl-article__col {
+  max-width: 820px;
+  margin: 0 auto;
+}
+.bl-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--bl-label);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--bl-ink2);
+}
+.bl-crumbs a {
+  color: var(--bl-ink2);
+  text-decoration: none;
+}
+.bl-crumbs a:hover {
+  color: var(--bl-accent);
+}
+.bl-crumbs__here {
+  color: var(--bl-ink);
+}
+.bl-root .bl-article__cat {
+  display: inline-block;
+  margin-top: 22px;
+  font-family: var(--bl-label);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bl-ink2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bl-root .bl-article__cat:hover {
+  color: var(--bl-accent);
+}
+.bl-root .bl-article__title {
+  margin: 16px 0 18px;
+  font-family: var(--bl-heading);
+  font-weight: var(--bl-weight);
+  font-size: var(--bl-h1-size);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--bl-head);
+}
+.bl-article__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+/* The whole picture, never taller than about half a laptop screen. */
+.bl-article__figure {
+  width: fit-content;
+  max-width: 100%;
+  margin: clamp(32px, 5vh, 48px) auto 0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px -36px rgba(0, 0, 0, 0.28);
+}
+.bl-article__figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(62vh, 520px);
+}
+.bl-body {
+  margin-top: clamp(32px, 5vh, 48px);
+  padding-top: clamp(28px, 4vh, 40px);
+  border-top: 1px solid var(--bl-line);
+}
+.bl-body p {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--bl-text);
+}
+.bl-body h2,
+.bl-faqs h2 {
+  font-family: var(--bl-heading);
+  font-weight: var(--bl-card-weight);
+  font-size: clamp(24px, 2.6vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--bl-head);
+}
+.bl-body h2 {
+  margin: clamp(32px, 4vh, 44px) 0 16px;
+}
+.bl-body > h2:first-child {
+  margin-top: 0;
+}
+.bl-body h3 {
+  margin: 28px 0 12px;
+  font-family: var(--bl-heading);
+  font-weight: var(--bl-card-weight);
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--bl-ink);
+}
+.bl-body p a {
+  color: var(--bl-link);
+  text-decoration: var(--bl-link-line);
+  text-underline-offset: 3px;
+}
+.bl-faqs {
+  margin-top: clamp(32px, 5vh, 48px);
+  padding-top: clamp(24px, 3.5vh, 36px);
+  border-top: 1px solid var(--bl-line);
+}
+.bl-faqs h2 {
+  margin: 0 0 8px;
+}
+.bl-faq {
+  border-bottom: 1px solid var(--bl-line);
+}
+.bl-faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 2px;
+  font-family: var(--bl-heading);
+  font-size: 18px;
+  font-weight: var(--bl-card-weight);
+  line-height: 1.4;
+  color: var(--bl-ink);
+  list-style: none;
+  cursor: pointer;
+}
+.bl-faq summary::-webkit-details-marker {
+  display: none;
+}
+.bl-faq summary::after {
+  content: '+';
+  color: var(--bl-ink2);
+}
+.bl-faq[open] summary::after {
+  content: '\2013';
+  color: var(--bl-accent);
+}
+.bl-faq p {
+  max-width: 65ch;
+  margin: 0;
+  padding: 0 2px 18px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--bl-text);
+}
+.bl-root .bl-back {
+  display: inline-block;
+  margin-top: clamp(40px, 6vh, 56px);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--bl-line);
+  font-size: 14.5px;
+  color: var(--bl-ink);
+  text-decoration: none;
+}
+.bl-root .bl-back:hover {
+  color: var(--bl-accent);
+}

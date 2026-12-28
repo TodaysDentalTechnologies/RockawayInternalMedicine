@@ -2,10 +2,13 @@
 import Layout from '../layouts/Layout.astro'
 import PageRoot from '../components/PageRoot.tsx'
 import { routeMeta } from '../data/seo'
+import { posts } from '../data/blog'
+import { blogImageSizes } from '../utils/blogImageSizes'
 
 const route = routeMeta('/blog')!
+const imageSizes = await blogImageSizes(posts.map((p) => p.img))
 ---
 
 <Layout {...route}>
-  <PageRoot page="blog" client:only="react" />
+  <PageRoot page="blog" imageSizes={imageSizes} client:only="react" />
 </Layout>
