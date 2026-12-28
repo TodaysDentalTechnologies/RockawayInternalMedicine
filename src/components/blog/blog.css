@@ -228,19 +228,11 @@
   }
 }
 
-/* Even rows: a card's width follows its picture's shape, so all pictures in a
-   row are the same height and each row fills the full width. --b is the picture
-   height before the row is stretched to fit. The empty ::after soaks up the
-   spare room in the last row, so its cards keep their size. */
+/* Four equal cards per row. Narrower screens get three, then two, then one. */
 .bl-grid {
-  --b: 16cqw;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(20px, 2.4vw, 32px);
-}
-.bl-grid::after {
-  content: '';
-  flex: 999 1 0;
 }
 .bl-card,
 .bl-card:hover {
@@ -248,7 +240,6 @@
   text-decoration: none;
 }
 .bl-card {
-  flex: var(--r, 1.3333) 1 calc(var(--r, 1.3333) * var(--b));
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -265,20 +256,17 @@
 }
 @container (max-width: 1000px) {
   .bl-grid {
-    --b: 24cqw;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @container (max-width: 700px) {
   .bl-grid {
-    --b: 22cqw;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @container (max-width: 460px) {
-  .bl-card {
-    flex: 1 1 100%;
-  }
-  .bl-grid::after {
-    display: none;
+  .bl-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .bl-card__body {
