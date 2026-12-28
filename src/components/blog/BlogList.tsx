@@ -4,8 +4,9 @@ import './blog.css';
 export interface BlogListPost {
   href: string;
   title: string;
+  excerpt: string;
   category: string;
-  /** YYYY-MM-DD */
+  /** YYYY-MM-DD. The newest post leads the page. */
   isoDate: string;
   minutes: number;
   image?: string;
@@ -67,6 +68,9 @@ export default function BlogList({ posts, sizes = {} }: Props) {
   }));
   const active = categories.find((c) => c.slug === current);
   const shown = active ? posts.filter((p) => p.category === active.name) : posts;
+  const lead = shown.reduce((newest, p) => (p.isoDate > newest.isoDate ? p : newest), shown[0]);
+  const leadSize = lead.image ? sizes[lead.image] : undefined;
+  const rest = shown.filter((p) => p !== lead);
 
   const choose = (slug: string) => {
     const { pathname, search } = window.location;
@@ -88,20 +92,36 @@ export default function BlogList({ posts, sizes = {} }: Props) {
       </div>
 
       <div className="bl-list">
+        <a key={lead.href} href={lead.href} className="bl-feature" style={shape(leadSize)}>
+          {lead.image ? (
+            <img className="bl-feature__img" src={lead.image} alt={lead.title} {...leadSize} onLoad={leadSize ? undefined : readShape} loading="eager" fetchPriority="high" />
+          ) : (
+            <span className="bl-feature__img bl-noimg" aria-hidden="true">{lead.category}</span>
+          )}
+          <div className="bl-feature__text">
+            <span className="bl-label">Latest article</span>
+            <span className="bl-pill">{lead.category}</span>
+            <h2 className="bl-feature__title">{lead.title}</h2>
+            <span className="bl-feature__excerpt">{lead.excerpt}</span>
+            <Meta post={lead} />
+            <span className="bl-feature__btn">Read article</span>
+          </div>
+        </a>
+
         <div className="bl-grid">
-          {shown.map((post, index) => {
+          {rest.map((post) => {
             const size = post.image ? sizes[post.image] : undefined;
             return (
               <a key={post.href} href={post.href} className="bl-card" style={shape(size)}>
                 {post.image ? (
-                  <img className="bl-card__img" src={post.image} alt={post.title} {...size} onLoad={size ? undefined : readShape} loading={index < 4 ? 'eager' : 'lazy'} decoding="async" />
+                  <img className="bl-card__img" src={post.image} alt={post.title} {...size} onLoad={size ? undefined : readShape} loading="lazy" decoding="async" />
                 ) : (
                   <span className="bl-card__img bl-noimg" aria-hidden="true">{post.category}</span>
                 )}
                 <div className="bl-card__body">
                   <span className="bl-pill">{post.category}</span>
                   <Meta post={post} />
-                  <h2 className="bl-card__title">{post.title}</h2>
+                  <h3 className="bl-card__title">{post.title}</h3>
                   <span className="bl-card__link">
                     Read article
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

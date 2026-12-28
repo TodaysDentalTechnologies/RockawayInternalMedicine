@@ -2,6 +2,7 @@
 .bl-root {
   --bl-accent: var(--olive);
   --bl-btn: var(--olive-deep);
+  --bl-btn-hover: var(--olive);
   --bl-card: var(--card);
   --bl-card-weight: 400;
   --bl-h1-size: clamp(32px, 5vw, 54px);
@@ -10,6 +11,7 @@
   --bl-ink: var(--ink);
   --bl-ink2: var(--ink-soft);
   --bl-label: 'DM Mono', monospace;
+  --bl-lead-size: clamp(30px, 3.6vw, 50px);
   --bl-line: var(--line);
   --bl-link: var(--olive-deep);
   --bl-link-line: underline;
@@ -62,6 +64,15 @@
   line-height: 1.4;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+.bl-label {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--bl-label);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bl-accent);
 }
 /* Stands in for the picture on posts that have none. */
 .bl-root .bl-noimg {
@@ -145,6 +156,7 @@
   container-type: inline-size;
 }
 /* Every picture is shown whole: --r is its own width / height. */
+.bl-feature__img,
 .bl-card__img {
   display: block;
   width: 100%;
@@ -153,6 +165,67 @@
   aspect-ratio: var(--r, 4 / 3);
   object-fit: cover;
   background: var(--bl-soft);
+}
+
+.bl-feature,
+.bl-feature:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.bl-feature {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding-bottom: clamp(28px, 4vw, 48px);
+  margin-bottom: clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--bl-line);
+}
+.bl-feature__img {
+  border-radius: 22px;
+  box-shadow: 0 24px 50px -32px rgba(0, 0, 0, 0.35);
+}
+.bl-feature__text {
+  display: block;
+}
+.bl-root .bl-feature__title {
+  margin: 12px 0;
+  font-family: var(--bl-heading);
+  font-weight: var(--bl-weight);
+  font-size: var(--bl-lead-size);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--bl-ink);
+}
+.bl-feature__excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--bl-text);
+}
+.bl-feature .bl-meta {
+  margin: 14px 0 18px;
+}
+.bl-feature__btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 100px;
+  background: var(--bl-btn);
+  color: var(--bl-on-btn);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.25s;
+}
+.bl-feature:hover .bl-feature__btn {
+  background: var(--bl-btn-hover);
+}
+@media (max-width: 760px) {
+  .bl-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Even rows: a card's width follows its picture's shape, so all pictures in a
