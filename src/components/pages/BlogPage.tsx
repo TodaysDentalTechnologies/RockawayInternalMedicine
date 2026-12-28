@@ -4,7 +4,6 @@ import BlogList, { type ImageSizes } from '../blog/BlogList'
 const list = posts.map((p) => ({
   href: `/blog/${p.slug}`,
   title: p.title,
-  excerpt: p.excerpt,
   category: p.category,
   isoDate: p.date,
   minutes: p.readMinutes,
