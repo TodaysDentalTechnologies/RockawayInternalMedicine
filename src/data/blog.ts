@@ -22,6 +22,185 @@ export interface BlogPost {
 }
 
 export const posts: BlogPost[] = [
+  // flowance:begin hypothyroidism-vs-hyperthyroidism-symptoms-and-key-differences
+  {
+    slug: "hypothyroidism-vs-hyperthyroidism-symptoms-and-key-differences",
+    title: "Hypothyroidism vs. Hyperthyroidism: Symptoms and Key Differences",
+    category: "Preventive Care",
+    date: "2026-12-30",
+    readMinutes: 7,
+    img: "/images/blog-hypothyroidism-vs-hyperthyroidism-symptoms-and-key-differences.webp",
+    excerpt: "Feeling tired, cold, or gaining weight may point to underactive thyroid symptoms. A racing heart, feeling hot, or losing weight may signal overactive thyroid symptoms. These thyroid disorder signs can overlap, which can…",
+    intro: [
+      "Feeling tired, cold, or gaining weight may point to underactive thyroid symptoms. A racing heart, feeling hot, or losing weight may signal overactive thyroid symptoms. These thyroid disorder signs can overlap, which can make the cause hard to spot.",
+      "Thyroid hormones affect energy, heart rate, and body temperature. Here you will understand hyperthyroidism vs hypothyroidism, their causes, symptoms, tests, and [treatments](/services/thyroid-treatment).",
+    ],
+    sections: [
+      {
+        heading: "Understanding the Thyroid’s Role",
+        paragraphs: [
+          "The thyroid is a small, butterfly-shaped gland at the front of the neck. It makes hormones that help control how the body uses energy. These hormones also affect heart rate and body temperature.",
+          "The gland responds to signals from the brain and releases more or less hormone as needed. Thyroid hormones can also affect the mouth, including saliva and gum health.",
+        ],
+      },
+      {
+        heading: "What Is Hypothyroidism?",
+        paragraphs: [
+          "Hypothyroidism is a condition where the thyroid gland doesn’t make enough hormones. This can lead to tiredness, weight gain, and feeling cold all the time.",
+        ],
+      },
+      {
+        heading: "Common causes of hypothyroidism",
+        paragraphs: [
+          "Several conditions can keep the thyroid from making enough hormone. The cause can affect which care is needed.",
+          "Hashimoto’s disease: The immune system attacks the thyroid by mistake. Over time, the gland may make less hormone.",
+          "Thyroid surgery: Removing part or all of the thyroid can lower hormone production.",
+          "Radioactive iodine or radiation treatment: These treatments can damage thyroid tissue. They may be used for other thyroid conditions or some cancers.",
+          "Certain medicines: Lithium and amiodarone can affect thyroid function in some people.",
+          "Low iodine levels: The thyroid needs iodine to make hormones. Low levels can limit hormone production, though this cause is uncommon in the United States.",
+          "Thyroid problems present at birth: Some babies are born with a thyroid that did not form or work as expected.",
+          "Pituitary gland problems: In rare cases, the pituitary gland does not send enough signal to the thyroid to make hormones.",
+        ],
+      },
+      {
+        heading: "Typical symptoms of hypothyroidism",
+        paragraphs: [
+          "Hypothyroidism can slow the body and make daily tasks feel harder. People often describe feeling tired, cold, or mentally foggy, though symptoms vary.",
+          "Tiredness: A person may feel worn out, even after a full night of sleep.",
+          "Feeling cold: Some people feel chilly in rooms that others find comfortable.",
+          "Weight gain: Weight may rise without a clear change in eating or activity.",
+          "Constipation: Bowel movements may become less frequent or harder to pass.",
+          "Dry skin and thinning hair: Skin may feel rough, and hair may shed more than usual.",
+          "Low mood or trouble focusing: A person may feel down, forgetful, or less clear-headed.",
+          "Muscle aches: Muscles may feel sore or weak, and joints may feel stiff.",
+          "Changes in periods: Menstrual periods may become heavier or less regular.",
+          "Dry mouth: Some people notice a dry feeling in the mouth, which can make eating less comfortable.",
+        ],
+      },
+      {
+        heading: "What Is Hyperthyroidism?",
+        paragraphs: [
+          "Hyperthyroidism happens when the thyroid gland makes too much hormone. This causes the body's metabolism to speed up, leading to various symptoms that can affect daily life.",
+        ],
+      },
+      {
+        heading: "Common causes of hyperthyroidism",
+        paragraphs: [
+          "Hyperthyroidism happens when the thyroid gland makes too much hormone. This can lead to various health issues. Here are some common causes of hyperthyroidism:",
+          "Graves’ disease is an autoimmune condition. The body attacks the thyroid, making it produce extra hormones.",
+          "Toxic adenoma refers to a growth on the thyroid. It can create excess hormones that speed up metabolism.",
+          "Thyroiditis causes inflammation in the thyroid gland. This leads to hormone leaking into the bloodstream.",
+          "Excess iodine intake can trigger hyperthyroidism. Foods or medications high in iodine may lead to this problem.",
+          "Pituitary tumors are rare but possible causes. A tumor may cause increased production of thyroid-stimulating hormone (TSH), leading to more hormones from the thyroid.",
+          "Overmedication with synthetic thyroid hormone can push levels too high. Those treated for hypothyroidism might face this risk if their dosage is too much.",
+        ],
+      },
+      {
+        heading: "Typical symptoms of hyperthyroidism",
+        paragraphs: [
+          "Hyperthyroidism can really throw your body off balance. It speeds up processes, often causing uncomfortable symptoms. Here’s what to look for:",
+          "Unexplained weight loss happens even when eating normally. The body burns calories too quickly.",
+          "Increased heart rate can make the heart race at odd times, even while resting.",
+          "Feeling jittery or anxious isn't uncommon. Some people may feel nervous without any reason.",
+          "Sweating excessively can create a feeling of heat, even in cool weather.",
+          "Sleep problems arise, with trouble falling or staying asleep becoming common.",
+          "Increased appetite might seem strange since weight loss occurs too; many feel hungry all the time.",
+          "Hot flashes or an intolerance to heat are frequent complaints; warm conditions feel overwhelming.",
+          "Muscle weakness is noticed especially in the upper arms and thighs; simple tasks become hard.",
+          "Fatigue sets in despite getting enough sleep; a sense of tiredness lingers throughout the day.",
+          "Visit a healthcare professional if noticing these signs; they can help manage symptoms effectively and improve overall well-being.",
+        ],
+      },
+      {
+        heading: "Key Differences Between Hypothyroidism and Hyperthyroidism",
+        paragraphs: [
+          "Hypothyroidism slows down the body. It can cause fatigue, weight gain, and cold sensitivity. On the other hand, hyperthyroidism speeds things up. This can lead to weight loss, increased heart rate, and heat sensitivity.",
+        ],
+      },
+      {
+        heading: "Hormone production and metabolic effects",
+        paragraphs: [
+          "Thyroid hormones help set the body’s pace, and patients may feel that pace slow down or speed up.",
+          "Condition — Hormone production — Effect on metabolism",
+          "Hypothyroidism — Too little thyroid hormone — Slower energy use",
+          "Hyperthyroidism — Too much thyroid hormone — Faster energy use",
+        ],
+      },
+      {
+        heading: "Contrasting symptoms: slow vs. fast metabolism",
+        paragraphs: [
+          "Symptom pattern — Hypothyroidism, slower metabolism — Hyperthyroidism, faster metabolism",
+          "Energy and temperature — Tiredness, feeling cold — Restlessness, feeling hot",
+          "Weight and appetite — Weight gain — Weight loss, increased appetite",
+          "Heart and sleep — Slower heart rate — Fast heartbeat, trouble sleeping",
+          "Other clues — Constipation, dry skin — Shaky hands, frequent bowel movements",
+          "These patterns can prompt thyroid testing, which helps identify the cause.",
+        ],
+      },
+      {
+        heading: "Diagnosis of Thyroid Disorders",
+        paragraphs: [
+          "[Doctors](/)use several tests to find thyroid disorders. These tests check hormone levels and assess how well the thyroid is working.",
+        ],
+      },
+      {
+        heading: "Tests used for diagnosis",
+        paragraphs: [
+          "Diagnosing thyroid disorders requires specific tests. These tests help find out if someone has hypothyroidism or hyperthyroidism.",
+          "A blood test measures Thyroid-Stimulating Hormone (TSH) levels. High TSH may mean hypothyroidism. Low levels suggest hyperthyroidism.",
+          "Another blood test checks the levels of thyroxine (T4). Low T4 points to hypothyroidism while high T4 indicates hyperthyroidism.",
+          "Free T4 tests show how much active T4 is in the body. This helps further pinpoint thyroid issues.",
+          "Triiodothyronine (T3) testing may also be done. High T3 can signal hyperthyroidism, especially if TSH is low.",
+          "Sometimes, an imaging test is needed, like a thyroid scan or ultrasound. These tests can show the size and shape of the thyroid and look for nodules or lumps.",
+          "A fine needle aspiration may be used to take a sample from a thyroid nodule. This process helps check for cancer or other problems in the nodules.",
+          "Medical history and physical exams are important too. The doctor asks about symptoms and any family history of thyroid disease to make a complete diagnosis.",
+          "Getting the right tests ensures accurate treatment plans for each individual’s needs.",
+        ],
+      },
+      {
+        heading: "Treatment Approaches",
+        paragraphs: [
+          "Doctors often use medicine to help manage thyroid conditions. They may also suggest lifestyle changes, like diet and exercise, to improve health and well-being.",
+        ],
+      },
+      {
+        heading: "Medications and management strategies",
+        paragraphs: [
+          "Medications help balance thyroid hormones. For hypothyroidism, doctors often prescribe levothyroxine. This medication replaces the missing hormone and boosts metabolism. Patients usually take it daily in pill form.",
+          "For hyperthyroidism, treatment may include antithyroid medications. These drugs reduce hormone production. Sometimes, radioactive iodine is used to shrink the thyroid gland. Lifestyle changes can also play a role in managing symptoms for both conditions.",
+          "Eating a balanced diet helps support overall health while keeping an eye on weight is important too. Regular check-ups are key to monitoring thyroid levels effectively.",
+        ],
+      },
+      {
+        heading: "When to Seek Medical Advice",
+        paragraphs: [
+          "A[visit to a healthcare provider](/contact) is important if someone shows signs of thyroid problems. Unusual weight changes, extreme fatigue, or rapid heartbeat can indicate an issue. These symptoms deserve attention. If mood swings or sleep troubles arise, it’s wise to seek help.",
+          "Feeling anxious or having trouble concentrating also warrant a check-up. Blood tests can reveal thyroid levels and provide insight into any issues. Taking action early can make a difference in health outcomes. Seeking prompt medical advice helps get on the path to feeling better quickly.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "1. What is the main difference between hypothyroidism and hyperthyroidism?",
+        a: "Hypothyroidism means the thyroid makes too little hormone. Hyperthyroidism means it makes too much. Think of the thyroid as a thermostat that runs too slowly or too fast.",
+      },
+      {
+        q: "2. What are common symptoms of hypothyroidism?",
+        a: "Hypothyroidism can cause fatigue, feeling cold, dry skin, constipation, and weight gain. Symptoms often build slowly, so they can be easy to miss.",
+      },
+      {
+        q: "3. What are common symptoms of hyperthyroidism?",
+        a: "Hyperthyroidism can cause a fast heartbeat, shaky hands, sweating, trouble sleeping, and weight loss. You may feel as if your body is stuck in high gear.",
+      },
+      {
+        q: "4. How do doctors tell which thyroid condition I have?",
+        a: "A doctor can check your symptoms and order blood tests to measure thyroid hormone levels. If you notice changes, talk with a health care provider. Tests can help guide treatment.",
+      },
+    ],
+    relatedServiceSlug: "thyroid-treatment",
+    disclaimer: "This article is for general education and isn’t a substitute for personalized medical advice. Talk with your provider about your specific situation.",
+  },
+  // flowance:end hypothyroidism-vs-hyperthyroidism-symptoms-and-key-differences
   {
     slug: 'what-to-expect-during-an-annual-physical-exam-and-how-to-prepare',
     title: 'What To Expect During An Annual Physical Exam And How To Prepare',

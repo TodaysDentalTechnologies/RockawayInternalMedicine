@@ -306,6 +306,13 @@ const LOCATION_META: Record<string, { title: string; description: string }> = {
 }
 
 const POST_META: Record<string, { title: string; description: string }> = {
+  // flowance:begin hypothyroidism-vs-hyperthyroidism-symptoms-and-key-differences
+  "hypothyroidism-vs-hyperthyroidism-symptoms-and-key-differences": {
+    title: "Hyperthyroidism vs Hypothyroidism: Unmask the Symptoms!",
+    description:
+      "Learn the key differences between hyperthyroidism vs hypothyroidism, their symptoms, causes, and when to seek help from a thyroid doctor in Queens.",
+  },
+  // flowance:end hypothyroidism-vs-hyperthyroidism-symptoms-and-key-differences
   'what-to-expect-during-an-annual-physical-exam-and-how-to-prepare': {
     title: 'Annual Physical Exam: What to Expect and How to Prepare',
     description:
