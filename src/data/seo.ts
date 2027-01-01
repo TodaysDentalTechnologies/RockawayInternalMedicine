@@ -306,6 +306,13 @@ const LOCATION_META: Record<string, { title: string; description: string }> = {
 }
 
 const POST_META: Record<string, { title: string; description: string }> = {
+  // flowance:begin understanding-your-thyroid-blood-test-what-tsh-and-t4-results-mean
+  "understanding-your-thyroid-blood-test-what-tsh-and-t4-results-mean": {
+    title: "Unlocking TSH Test Results: Your Thyroid Explained!",
+    description:
+      "Understand your thyroid health better by decoding your TSH test results and T4 levels. Get insights on what these numbers mean for your daily health.",
+  },
+  // flowance:end understanding-your-thyroid-blood-test-what-tsh-and-t4-results-mean
   // flowance:begin hypothyroidism-vs-hyperthyroidism-symptoms-and-key-differences
   "hypothyroidism-vs-hyperthyroidism-symptoms-and-key-differences": {
     title: "Hyperthyroidism vs Hypothyroidism: Unmask the Symptoms!",
